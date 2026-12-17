@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Университетская информационная система
 
 **Лабораторная работа № 10 — Проектирование информационных систем**  
@@ -15,6 +14,7 @@
 Требуется JDK 21 (без сторонних библиотек). В терминале из корня репозитория:
 
 ```bash
+cd university-lab10
 javac -encoding UTF-8 -d out src/Main.java
 java -cp out Main
 ```
@@ -49,15 +49,15 @@ java -cp out Main
 
 Прецеденты — цели оператора, а не шаги алгоритма; граница системы одна, актор вынесен за неё.
 
-![Use Case Diagram](uml/use-case.svg)
+![Use Case Diagram](university-lab10/uml/use-case.svg)
 
-[Исходник DOT](uml/use-case.dot)
+[Исходник DOT](university-lab10/uml/use-case.dot)
 
 ## 4. Карта пользовательских историй
 
 По методике Use Case instruction: основа карты соответствует четырём прецедентам; под ними расположены функциональные группы (эпики), затем пользовательские истории. Все семь историй входят в реализованный учебный релиз 1.
 
-![User Story Map](docs/story-map.svg)
+![User Story Map](university-lab10/docs/story-map.svg)
 
 | ID | История пользователя | Критерий приёмки | UC |
 |---|---|---|---|
@@ -71,15 +71,15 @@ java -cp out Main
 
 ## 5. Сценарии использования
 
-Подробные основной и альтернативные сценарии представлены в [docs/scenarios.md](docs/scenarios.md). Каждая операция в сценарии связана с пользовательской историей и методами программы.
+Подробные основной и альтернативные сценарии представлены в [docs/scenarios.md](university-lab10/docs/scenarios.md). Каждая операция в сценарии связана с пользовательской историей и методами программы.
 
 <a id="classes"></a>
 
 ## 6. Диаграмма классов
 
-![Class Diagram](uml/class.svg)
+![Class Diagram](university-lab10/uml/class.svg)
 
-[Исходник DOT](uml/class.dot)
+[Исходник DOT](university-lab10/uml/class.dot)
 
 - `Main` — точка входа; создаёт окно и панель.
 - `StaffPanel` — пользовательский интерфейс, передаёт команды сервису.
@@ -111,7 +111,7 @@ sequenceDiagram
     end
 ~~~
 
-[Исходник Mermaid](uml/sequence-uc1.mmd)
+[Исходник Mermaid](university-lab10/uml/sequence-uc1.mmd)
 
 ### UC2 · Добавление сотрудника
 
@@ -139,15 +139,15 @@ sequenceDiagram
     end
 ~~~
 
-[Исходник Mermaid](uml/sequence-uc2.mmd)
+[Исходник Mermaid](university-lab10/uml/sequence-uc2.mmd)
 
 ### UC3 · Назначение учебной нагрузки
 
 Успешное изменение часов выбранной записи. Ошибки ввода показаны на диаграмме деятельности UC3.
 
-![UC3 — последовательность](uml/sequence.svg)
+![UC3 — последовательность](university-lab10/uml/sequence.svg)
 
-[Редактируемый SVG](uml/sequence.svg)
+[Редактируемый SVG](university-lab10/uml/sequence.svg)
 
 ### UC4 · Отчёт об общей нагрузке
 
@@ -163,7 +163,7 @@ sequenceDiagram
     P-->>HR: Общая нагрузка в часах
 ~~~
 
-[Исходник Mermaid](uml/sequence-uc4.mmd)
+[Исходник Mermaid](university-lab10/uml/sequence-uc4.mmd)
 
 <a id="activities"></a>
 
@@ -171,31 +171,31 @@ sequenceDiagram
 
 ### UC1 · Поиск сотрудников
 
-![UC1 — деятельность](uml/activity-uc1.svg)
+![UC1 — деятельность](university-lab10/uml/activity-uc1.svg)
 
-[Исходник DOT](uml/activity-uc1.dot)
+[Исходник DOT](university-lab10/uml/activity-uc1.dot)
 
 ### UC2 · Добавление сотрудника
 
-![UC2 — деятельность](uml/activity-uc2.svg)
+![UC2 — деятельность](university-lab10/uml/activity-uc2.svg)
 
-[Исходник DOT](uml/activity-uc2.dot)
+[Исходник DOT](university-lab10/uml/activity-uc2.dot)
 
 ### UC3 · Назначение учебной нагрузки
 
-![UC3 — деятельность](uml/activity.svg)
+![UC3 — деятельность](university-lab10/uml/activity.svg)
 
-[Исходник DOT](uml/activity.dot)
+[Исходник DOT](university-lab10/uml/activity.dot)
 
 ### UC4 · Отчёт об общей нагрузке
 
-![UC4 — деятельность](uml/activity-uc4.svg)
+![UC4 — деятельность](university-lab10/uml/activity-uc4.svg)
 
-[Исходник DOT](uml/activity-uc4.dot)
+[Исходник DOT](university-lab10/uml/activity-uc4.dot)
 
 ## 9. Эскиз интерфейса
 
-![Wireframe](docs/wireframe.svg)
+![Wireframe](university-lab10/docs/wireframe.svg)
 
 В эскизе выделены область поиска и таблица (UC1), форма добавления (UC2), редактирование часов (UC3), блок отчёта (UC4) и строка состояния.
 
@@ -204,22 +204,23 @@ sequenceDiagram
 Код скомпилирован компилятором OpenJDK 21. Выполнены десять автоматизированных проверок сервиса и Swing-интерфейса с вводом в реальные поля и программным нажатием кнопок.
 
 ```bash
+cd university-lab10
 javac -encoding UTF-8 -d out src/Main.java tests/StaffTest.java
 java -Djava.awt.headless=true -cp out StaffTest
 ```
 
-[Результаты тестов](docs/test-results.txt)
+[Результаты тестов](university-lab10/docs/test-results.txt)
 
 Снимки ниже — PNG, сохранённые непосредственно из реально выполненного Swing-компонента методом `printAll` после тестовых действий. В среде проверки графический дисплей недоступен, поэтому снимки получены в headless-режиме: без рамки операционной системы, не являются фотографиями открытого окна. Обычный оконный запуск через Main предусмотрен, но в этой среде не проверен.
 
 ### Реестр после добавления сотрудника и изменения его нагрузки, итоговый отчёт
-![Интерфейс и отчёт](images/run.png)
+![Интерфейс и отчёт](university-lab10/images/run.png)
 
 ### Сохранение учебной нагрузки
-![Назначение часов](images/workload.png)
+![Назначение часов](university-lab10/images/workload.png)
 
 ### Отсутствие результатов поиска
-![Пустой результат](images/search-empty.png)
+![Пустой результат](university-lab10/images/search-empty.png)
 
 ## 11. Согласованность UML и программы
 
@@ -232,7 +233,9 @@ java -Djava.awt.headless=true -cp out StaffTest
 
 Каждому прецеденту соответствуют две поведенческие диаграммы. После добавления записи и назначения нагрузки панель обновляет таблицу через метод `refresh()`.
 
-## 12. Структура репозитория
+## 12. Структура проекта
+
+Исходники и материалы находятся в [university-lab10](university-lab10/). Ниже указаны пути внутри этой папки.
 
 ```text
 src/Main.java          — приложение и прикладные классы
