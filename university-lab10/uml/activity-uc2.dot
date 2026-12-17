@@ -1,0 +1,15 @@
+digraph Activity {
+graph [pad=.25,ranksep=.32,bgcolor="white",fontname="DejaVu Sans",labelloc=t];
+node [shape=box,style="rounded,filled",fillcolor="#eef4ff",color="#365775",fontname="DejaVu Sans",fontsize=12];
+edge [fontname="DejaVu Sans",fontsize=10,color="#475569"];
+start[shape=circle,label="",width=.2,fillcolor=black];
+end[shape=doublecircle,label="",width=.2,fillcolor=black];
+label="UC2 — Добавление сотрудника";
+form[label="Заполнить поля сотрудника"];
+save[label="Нажать «Добавить»"];
+valid[label="Все поля заполнены и часы\nв допустимом диапазоне?",shape=diamond,style=filled];
+create[label="Добавить запись в реестр"];
+refresh[label="Очистить фильтр и форму, обновить таблицу"];
+error[label="Показать ошибку и сохранить введённые данные"];
+start->form->save->valid;valid->create[label="[да]"];valid->error[label="[нет]"];create->refresh->end;error->end;
+}

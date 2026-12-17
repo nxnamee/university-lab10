@@ -1,0 +1,15 @@
+digraph Activity {
+graph [pad=.25,ranksep=.32,bgcolor="white",fontname="DejaVu Sans",labelloc=t];
+node [shape=box,style="rounded,filled",fillcolor="#eef4ff",color="#365775",fontname="DejaVu Sans",fontsize=12];
+edge [fontname="DejaVu Sans",fontsize=10,color="#475569"];
+start[shape=circle,label="",width=.2,fillcolor=black];
+end[shape=doublecircle,label="",width=.2,fillcolor=black];
+label="UC4 — Отчёт об общей нагрузке";
+merge[shape=diamond,label="",width=.25,height=.22,style=filled];
+request[label="Нажать «Сформировать отчёт»"];
+sum[label="Обнулить сумму"];
+more[label="Остались сотрудники в реестре?",shape=diamond,style=filled];
+next[label="Прибавить часы следующего сотрудника"];
+show[label="Показать итог по всему реестру"];
+start->request->sum->merge->more;more->next[label="[да]"];next->merge;more->show[label="[нет]"];show->end;
+}

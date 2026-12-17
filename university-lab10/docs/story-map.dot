@@ -1,0 +1,10 @@
+digraph StoryMap {
+ graph [rankdir=TB, pad=.2, nodesep=.28, ranksep=.36, bgcolor="white"];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans",fontsize=12,color="#64748b",width=2.3];
+ edge [arrowhead=none,color="#94a3b8"];
+ {rank=same; a[label="UC1\nПросмотр и поиск",fillcolor="#dceafe"]; b[label="UC2\nДобавление",fillcolor="#dceafe"]; c[label="UC3\nНазначение нагрузки",fillcolor="#dceafe"]; d[label="UC4\nОтчёт",fillcolor="#dceafe"];}
+ {rank=same; ea[label="Реестр и фильтрация",fillcolor="#e2e8f0"]; eb[label="Ввод и проверка",fillcolor="#e2e8f0"]; ec[label="Обновление часов",fillcolor="#e2e8f0"]; ed[label="Агрегация",fillcolor="#e2e8f0"];}
+ {rank=same; sa[label="US1. Просмотреть список\nUS2. Найти по ФИО / кафедре",fillcolor="#ecfdf5"]; sb[label="US3. Добавить запись\nUS4. Проверить данные",fillcolor="#ecfdf5"]; sc[label="US5. Изменить часы\nUS6. Проверить нагрузку",fillcolor="#ecfdf5"]; sd[label="US7. Получить сумму\nпо всему реестру",fillcolor="#ecfdf5"];}
+ a->ea->sa; b->eb->sb; c->ec->sc; d->ed->sd;
+ a->b->c->d[style=invis]; ea->eb->ec->ed[style=invis]; sa->sb->sc->sd[style=invis];
+}

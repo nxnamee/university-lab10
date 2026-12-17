@@ -1,0 +1,9 @@
+sequenceDiagram
+    actor HR as Сотрудник отдела кадров
+    participant P as panel: StaffPanel
+    participant S as service: StaffService
+    HR->>P: showReport()
+    P->>S: totalHours()
+    Note over S: Сумма часов всех сотрудников
+    S-->>P: long
+    P-->>HR: Общая нагрузка в часах

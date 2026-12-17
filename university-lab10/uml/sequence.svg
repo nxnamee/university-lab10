@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420">
+<rect width="900" height="420" fill="white"/>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#334155"/></marker></defs>
+<g font-family="DejaVu Sans, sans-serif" font-size="13" fill="#172033" text-anchor="middle">
+<text x="450" y="27" font-size="18" font-weight="bold">UC3 — Назначить учебную нагрузку (успешный сценарий)</text>
+<g fill="#eef4ff" stroke="#365775"><rect x="20" y="48" width="220" height="48" rx="4"/><rect x="330" y="48" width="240" height="48" rx="4"/><rect x="660" y="48" width="220" height="48" rx="4"/></g>
+<text x="130" y="68">«actor»</text><text x="130" y="84">Сотрудник отдела кадров</text><text x="450" y="77">panel: StaffPanel</text><text x="770" y="77">service: StaffService</text>
+<g stroke="#64748b" stroke-dasharray="5 5"><path d="M130 96V400 M450 96V400 M770 96V400"/></g>
+<g stroke="#334155" fill="none" marker-end="url(#arrow)">
+<path d="M130 130H450"/><path d="M450 183H770"/><path d="M770 216H450" stroke-dasharray="5 4"/>
+<path d="M450 239h55v32h-55"/><path d="M450 302H770"/><path d="M770 335H450" stroke-dasharray="5 4"/><path d="M450 375H130" stroke-dasharray="5 4"/>
+</g>
+<text x="290" y="118">assignHours() — нажатие кнопки</text><text x="610" y="174">assign(e, hours)</text><text x="610" y="207">void</text><text x="560" y="258">refresh()</text>
+<text x="610" y="293">find(query)</text><text x="610" y="326">List&lt;Employee&gt;</text><text x="290" y="366">Обновлённая таблица и статус</text>
+</g></svg>

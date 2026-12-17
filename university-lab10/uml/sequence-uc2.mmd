@@ -1,0 +1,21 @@
+sequenceDiagram
+    actor HR as Сотрудник отдела кадров
+    participant P as panel: StaffPanel
+    participant S as service: StaffService
+    HR->>P: addEmployee()
+    alt Часы не удалось преобразовать в int
+        P-->>HR: Ошибка ввода
+    else Часы распознаны
+        P->>S: add(name, department, position, hours)
+        alt Пропущено поле или часы отрицательны
+            S-->>P: IllegalArgumentException
+            P-->>HR: Ошибка ввода
+        else Запись создана
+            S-->>P: void
+            Note over P: Очистка полей и фильтра
+            P->>P: refresh()
+            P->>S: find("")
+            S-->>P: List&lt;Employee&gt;
+            P-->>HR: Обновлённый реестр
+        end
+    end

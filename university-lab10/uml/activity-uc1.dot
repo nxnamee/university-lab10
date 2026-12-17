@@ -1,0 +1,16 @@
+digraph Activity {
+graph [pad=.25,ranksep=.32,bgcolor="white",fontname="DejaVu Sans",labelloc=t];
+node [shape=box,style="rounded,filled",fillcolor="#eef4ff",color="#365775",fontname="DejaVu Sans",fontsize=12];
+edge [fontname="DejaVu Sans",fontsize=10,color="#475569"];
+start[shape=circle,label="",width=.2,fillcolor=black];
+end[shape=doublecircle,label="",width=.2,fillcolor=black];
+label="UC1 — Поиск сотрудников";
+merge[shape=diamond,label="",width=.25,height=.22,style=filled];
+query[label="Ввести ФИО, кафедру или оставить поле пустым"];
+search[label="Запустить поиск"];
+match[label="Есть совпадения?",shape=diamond,style=filled];
+list[label="Показать найденные записи"];
+empty[label="Показать пустую таблицу"];
+count[label="Обновить счётчик"];
+start->query->search->match;match->list[label="[да]"];match->empty[label="[нет]"];list->merge;empty->merge;merge->count->end;
+}

@@ -1,0 +1,12 @@
+sequenceDiagram
+    actor HR as Сотрудник отдела кадров
+    participant P as panel: StaffPanel
+    participant S as service: StaffService
+    HR->>P: refresh()
+    P->>S: find(query)
+    S-->>P: List&lt;Employee&gt;
+    alt Есть совпадения
+        P-->>HR: Таблица и число найденных
+    else Совпадений нет
+        P-->>HR: Пустая таблица, найдено 0
+    end

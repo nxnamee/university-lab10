@@ -1,0 +1,16 @@
+digraph Activity {
+ graph [fontname="DejaVu Sans",label="UC3 — Назначить учебную нагрузку",labelloc=t,pad=.25,ranksep=.30];
+ node [fontname="DejaVu Sans",shape=box,style="rounded,filled",fillcolor="#eef4ff",color="#365775"]; edge [fontname="DejaVu Sans",fontsize=10];
+ initial[shape=circle,label="",style=filled,fillcolor=black,width=.20]; 
+ select[label="Выбрать сотрудника и ввести часы"];
+ click[label="Нажать «Сохранить нагрузку»"];
+ selected[shape=diamond,label="Строка выбрана?"];
+ valid[shape=diamond,label="Целое число ≥ 0?"];
+ update[label="Изменить значение нагрузки"];
+ refresh[label="Обновить таблицу и статус"];
+ error1[label="Сообщить: выберите сотрудника",fillcolor="#fef2f2"];
+ error2[label="Сообщить: некорректные часы",fillcolor="#fef2f2"];
+ end[shape=doublecircle,label="",style=filled,fillcolor=black,width=.22];
+ initial->select->click->selected; selected->valid[label="Да"]; selected->error1[label="Нет"];
+ valid->update[label="Да"]; valid->error2[label="Нет"]; update->refresh->end; error1->end; error2->end;
+}

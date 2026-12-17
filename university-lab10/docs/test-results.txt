@@ -1,0 +1,12 @@
+Compiler: OpenJDK 21.0.13.1
+Mode: Swing functional checks, headless
+PASS: UC1: initial records
+PASS: UC1: case-insensitive search
+PASS: UC1: empty result
+PASS: UC2: reject empty fields
+PASS: UC2: add employee
+PASS: UC3: no selected employee
+PASS: UC3: negative hours rejected
+PASS: UC3: update workload
+PASS: UC4: total hours
+PASS: UC4: report independent of filter

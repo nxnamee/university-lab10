@@ -1,0 +1,10 @@
+digraph University {
+ graph [rankdir=TB, bgcolor="white", pad=.25, nodesep=.5, ranksep=.55];
+ node [shape=record,fontname="DejaVu Sans",fontsize=12,style=filled,fillcolor="#eef4ff",color="#365775"];
+ edge [fontname="DejaVu Sans",fontsize=10,color="#475569"];
+ Main[label="{Main|+ main(args: String[]): void\l}"];
+ Panel[label="{StaffPanel|- service: StaffService\l- visible: List\<Employee\>\l|~ StaffPanel(service: StaffService)\l~ refresh(): void\l~ addEmployee(): void\l~ assignHours(): void\l~ showReport(): void\l}"];
+ Service[label="{StaffService|- staff: List\<Employee\>\l|~ StaffService()\l~ add(name: String, department: String,\l   position: String, hours: int): void\l~ find(query: String): List\<Employee\>\l~ assign(e: Employee, hours: int): void\l~ totalHours(): long\l}"];
+ Employee[label="{Employee|~ name: String (readonly)\l~ department: String (readonly)\l~ position: String (readonly)\l~ hours: int\l|~ Employee(name: String, department: String,\l   position: String, hours: int)\l}"];
+ Main->Panel[style=dashed,label="«create»"]; Panel->Service[label="1"]; Service->Employee[dir=both,arrowtail=diamond,arrowhead=none,headlabel="0..*"]; Panel->Employee[style=dashed,label="просматривает"];
+}

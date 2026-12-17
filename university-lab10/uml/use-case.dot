@@ -1,0 +1,13 @@
+graph University {
+ graph [rankdir=LR, bgcolor="white", fontname="DejaVu Sans", pad=.25, nodesep=.35, ranksep=.55];
+ node [fontname="DejaVu Sans", fontsize=13]; edge [color="#475569"];
+ actor [shape=plaintext,label="«actor»\nСотрудник отдела кадров"];
+ subgraph cluster_system {
+  label="Университетская информационная система"; fontsize=16; color="#64748b"; style=rounded;
+  node [shape=ellipse,style=filled,fillcolor="#edf4fb",color="#365775",width=3.8,height=.66];
+  a[label="UC1. Найти и просмотреть\nсотрудников"]; b[label="UC2. Добавить сотрудника"];
+  c[label="UC3. Назначить учебную\nнагрузку"]; d[label="UC4. Получить отчёт\nоб общей нагрузке"];
+  {rank=same; a b c d}
+ }
+ actor -- {a b c d};
+}
